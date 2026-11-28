@@ -28,8 +28,9 @@ export function parseFilter(searchParams: {
   const archived =
     typeof searchParams.archived === "string" &&
     searchParams.archived === "true";
-  const page =
+  const parsedPage =
     typeof searchParams.page === "string" ? parseInt(searchParams.page, 10) : 1;
+  const page = Number.isInteger(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
   const unsolvedOnly =
     typeof searchParams.unsolvedOnly === "string" &&
     searchParams.unsolvedOnly === "true";
